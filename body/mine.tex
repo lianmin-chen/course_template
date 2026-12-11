@@ -1,0 +1,65 @@
+\section{本人工作}
+\label{sec:mine}
+
+本章说明本人在小组中承担的具体工作、实现过程以及取得的结果。
+请结合自己的实际分工修改本章内容。
+
+\subsection{负责内容}
+
+本人在小组中主要负责环境封装、训练流程搭建与超参数调优，并与负责算法实现的同学
+共同确定状态表示、动作空间和奖励函数。具体工作包括：
+
+\begin{enumerate}
+    \item 完成 CartPole 环境的统一封装，提供重置、步进和随机种子控制接口；
+    \item 实现经验回放缓冲区与训练主循环；
+    \item 设计学习率、回放容量、批量大小等超参数的对比实验；
+    \item 记录训练日志并绘制回报曲线。
+\end{enumerate}
+
+\subsection{实现过程}
+
+强化学习的目标是最大化期望累计回报。从时刻 $t$ 开始的折扣回报定义为
+\begin{equation}
+    \label{eq:return}
+    G_t = \sum_{k=0}^{\infty} \gamma^k R_{t+k+1},
+\end{equation}
+其中 $\gamma \in [0,1]$ 为折扣因子，$R_{t+k+1}$ 为第 $t+k+1$ 步获得的即时回报。
+
+DQN 使用神经网络 $Q(s,a;\theta)$ 近似动作价值函数，并通过最小化时序差分误差进行训练：
+\begin{equation}
+    \label{eq:loss}
+    L(\theta) = \mathbb{E}\left[\left(y_t - Q(s_t,a_t;\theta)\right)^2\right],
+    \qquad
+    y_t = r_t + \gamma \max_{a'} Q(s_{t+1},a';\theta^{-}),
+\end{equation}
+其中 $\theta^{-}$ 为目标网络参数\cite{mnih2015human}。训练时从经验回放缓冲区中随机采样
+小批量样本，以降低样本之间的相关性。
+
+本人将训练过程拆分为环境交互、样本存储和参数更新三个环节，各环节通过统一的数据结构
+衔接，便于单独调试。主要超参数及取值见表\ref{tab:hyper}。
+
+\begin{table}[htbp]
+    \centering
+    \caption{主要超参数设置}
+    \label{tab:hyper}
+    \begin{tabular}{lc}
+        \toprule
+        超参数 & 取值 \\
+        \midrule
+        学习率 & $1\times10^{-3}$ \\
+        折扣因子 $\gamma$ & 0.99 \\
+        回放缓冲区容量 & $10^4$ \\
+        批量大小 & 64 \\
+        目标网络更新间隔 & 100 步 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\subsection{结果与分析}
+
+在相同训练轮数下，使用目标网络和经验回放的版本能够稳定收敛，平均回报在第 300 个
+回合后趋于稳定；去掉目标网络后，回报曲线波动明显增大。该结果说明目标网络有助于
+缓解 Q 值估计的振荡，经验回放则提高了样本利用率。具体数据在第\ref{sec:demo}节展示。
+
+需要说明的是，上述结论基于固定随机种子下的多次重复实验，仍存在一定的随机波动。
+后续可通过增加训练轮数和多种子平均进一步验证稳定性，并补充不同环境下的对比结果。

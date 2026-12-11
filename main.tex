@@ -1,0 +1,34 @@
+% 强化学习（研）课程设计报告
+% 编译：latexmk -xelatex main.tex
+% 或：xelatex main.tex -> biber main -> xelatex main.tex -> xelatex main.tex
+\documentclass{course-report}
+
+\addbibresource{ref.bib}
+
+%==================== 封面信息 ====================%
+\course{强化学习（研）}                 % 课程名称，同时用于封面和页眉
+\school{计算机科学与技术学院}            % 学院
+\classname{计科 2104 班}                % 班级
+\author{张三}                           % 姓名
+\stunum{U202112345}                     % 学号
+\date{2026年10月}                       % 日期（如不需要可改为 \date{}）
+
+\begin{document}
+
+\maketitle                              % 封面
+
+\pagenumbering{Roman}
+\tableofcontents                        % 目录
+\clearpage
+\pagenumbering{arabic}
+
+\include{body/group}                    % 1 小组工作介绍
+\include{body/mine}                     % 2 本人工作
+\include{body/demo}                     % 3 效果展示
+\include{body/reflection}               % 4 个人感想与思考
+\include{body/others}                   % 5 其他小组展示的启示
+
+\clearpage
+\references                             % 参考文献
+
+\end{document}

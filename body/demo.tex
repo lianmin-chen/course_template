@@ -1,0 +1,57 @@
+\section{效果展示}
+\label{sec:demo}
+
+本章展示本组训练得到的智能体运行效果，并给出关键指标。
+请将示例图片和数据替换为本组的实际材料。
+
+\subsection{运行效果截图}
+
+训练完成后，智能体能够在 CartPole 环境中持续保持杆体平衡。
+图\ref{fig:demo}为运行过程中的界面截图示例。
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.65\textwidth]{images/demo.png}
+    \caption{智能体运行效果示例（请替换为实际截图）}
+    \label{fig:demo}
+\end{figure}
+
+\subsection{演示视频}
+
+PDF 文档不适合直接嵌入视频。报告中放置关键帧截图，并在正文中注明视频文件名，
+将视频文件随报告一并提交。示例如下：
+
+\begin{quote}
+    演示视频文件：\texttt{demo.mp4}
+\end{quote}
+
+\subsection{定量结果}
+
+表\ref{tab:results}给出了不同设置下的训练结果对比。
+其中“平均回报”为最后 100 个回合的平均值，“成功率”为达到目标回报的回合占比。
+
+\begin{table}[htbp]
+    \centering
+    \caption{不同设置下的训练结果对比}
+    \label{tab:results}
+    \begin{tabular}{lccc}
+        \toprule
+        设置 & 平均回报 & 成功率 & 收敛回合 \\
+        \midrule
+        完整 DQN & 486.2 & 96\% & 约 320 \\
+        去掉目标网络 & 402.5 & 78\% & 约 460 \\
+        去掉经验回放 & 365.1 & 65\% & 约 540 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+从表\ref{tab:results}可以看出，目标网络和经验回放对训练稳定性均有明显帮助。
+完整 DQN 的平均回报和成功率最高，收敛所需回合数也最少。
+
+此外，本组还记录了训练过程中的平均回合长度和损失变化。随着训练进行，回合长度
+逐步增加，损失在前期快速下降后趋于平稳。由于篇幅限制，相关曲线未在报告中全部
+展开，可在演示视频和代码仓库中查看完整记录。
+
+综合来看，本组的实现能够在课程要求的时间内完成训练并达到预期效果，演示材料也
+能够较完整地反映系统的工作过程。后续若继续改进，可以增加更多随机种子下的重复
+实验，使结果更具统计意义。
