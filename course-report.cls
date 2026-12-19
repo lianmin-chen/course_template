@@ -9,12 +9,8 @@
 
 %==================== 中文与字体 ====================%
 \RequirePackage[AutoFakeBold=2,AutoFakeSlant=true]{xeCJK}
+% 由 ctex 选择系统字体，Windows 下正文为宋体，标题为黑体。
 \RequirePackage[zihao=-4,UTF8,heading=true]{ctex}
-
-\setCJKmainfont[
-    BoldFont={FandolHei},
-    ItalicFont={FandolKai}
-]{FandolSong}
 \setmainfont{Times New Roman}
 
 %==================== 常用宏包 ====================%
@@ -47,32 +43,42 @@
 \newcommand{\@coursename}{强化学习（研）}
 \newcommand{\course}[1]{\def\@coursename{#1}}
 
+\newcommand{\course@coverrow}[2]{%
+    \noindent\makebox[4em][s]{#1}\hspace{5mm}%
+    \makebox[78mm]{\strut #2}\llap{\raisebox{-2.4mm}{\rule{78mm}{0.4pt}}}\par
+    \vspace{6mm}%
+}
+
 \renewcommand{\maketitle}{%
     % 封面不编号，并令其页码为 0，避免与正文第 1 页产生重复的 PDF 锚点。
     \setcounter{page}{0}%
     \begin{titlepage}
+        \setstretch{1}
         \centering
-        \vspace*{-0.1cm}
-        \includegraphics[height=1.42cm]{images/logo.eps}\\[5em]
-        {\zihao{-0}\songti\bfseries 课程设计报告}\\[6em]
-        {\zihao{1}\heiti \@coursename}\\[7em]
+        \vspace*{12mm}
+        \includegraphics[width=77mm]{images/logo.eps}\par
+        \vspace{44.5mm}% 主标题在校名下沿与信息栏首行上沿之间居中
+        {\songti\bfseries\zihao{-0}研究生课程报告\par}
+        % 以页底为基准定位日期和信息栏，标题下方的空白自动伸缩。
+        \vfill
         \zihao{4}
-        \begin{tabular}{p{4em}p{11em}<{\centering}}
-            学\hfill 院 & \@school \\ \cline{2-2} \\[-1.2em]
-            班\hfill 级 & \@classname \\ \cline{2-2} \\[-1.2em]
-            姓\hfill 名 & \@author \\ \cline{2-2} \\[-1.2em]
-            学\hfill 号 & \@stunum \\ \cline{2-2} \\[-1.2em]
-        \end{tabular}\\[3.5em]
-        {\zihao{4}\@date}
+        \course@coverrow{课程名称}{\@coursename}
+        \course@coverrow{学\hfill 院}{\@school}
+        \course@coverrow{班\hfill 级}{\@classname}
+        \course@coverrow{姓\hfill 名}{\@author}
+        \course@coverrow{学\hfill 号}{\@stunum}
+        \vspace{20mm}
+        \strut\@date\par
+        \vspace*{14mm}
     \end{titlepage}
     \clearpage
 }
 
 %==================== 标题格式 ====================%
 \ctexset{
-    section={format={\centering\bfseries\zihao{-2}}},
-    subsection={format={\bfseries\zihao{4}}},
-    subsubsection={format={\bfseries\zihao{-4}}}
+    section={format={\centering\heiti\bfseries\zihao{3}}},
+    subsection={format={\raggedright\heiti\zihao{4}}},
+    subsubsection={format={\raggedright\heiti\zihao{-4}}}
 }
 
 %==================== 图表标题格式 ====================%
@@ -100,11 +106,11 @@
 %==================== 页面格式 ====================%
 \geometry{
     a4paper,
-    left=1.25in, right=1.25in,
-    top=1.4in, bottom=25mm,
+    left=21.7mm, right=21.7mm,
+    top=25.4mm, bottom=25.4mm,
     headheight=36.1pt, headsep=1em, footskip=30pt
 }
-\setstretch{1.625}
+\setstretch{1.35}
 
 % 避免英文单词在行末断开，并允许必要的行内伸缩。
 \tolerance=1
@@ -145,6 +151,11 @@
 %==================== 目录格式 ====================%
 \setcounter{tocdepth}{2}
 \tocloftpagestyle{fancy}
+% 等 tocloft 完成初始化后，单独保留目录的原有行距。
+\AddToHook{begindocument/end}{%
+    \let\course@toc\tableofcontents
+    \renewcommand{\tableofcontents}{{\setstretch{1.625}\course@toc}}%
+}
 \renewcommand{\cfttoctitlefont}{\hfill\bfseries\zihao{-2}}
 \renewcommand{\contentsname}{目\hspace{1em}录}
 \renewcommand{\cftaftertoctitle}{\hfill}
